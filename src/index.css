@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,350;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-brand-gold: #C5A059;
+  --color-brand-bg-deep: #0A0A0C;
+  --color-brand-bg-card: #16161A;
+  --color-brand-bg-subtle: #0C0C0E;
+  --color-brand-border: #2D2D35;
+  --color-brand-text-muted: #94A3B8;
+  --color-brand-text-dark: #4A5568;
+
+  --color-science-primary: #C5A059; /* map teal to gold for theme consistency */
+  --color-science-accent: #e5c383; 
+  --color-science-dark: #0A0A0C; 
+  --color-chemical-blue: #3b82f6; 
+  --color-electro-neon: #C5A059;
+}
+
+/* Custom fade-in and micro-transitions */
+.fade-in-section {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Glassmorphism utility for elegant dark panels */
+.glass-panel {
+  background: rgba(22, 22, 26, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-light {
+  background: rgba(10, 10, 12, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* Chemistry beaker wave animation */
+@keyframes wave-animation {
+  0% { transform: translate(-50%, -70%) rotate(0deg); }
+  100% { transform: translate(-50%, -70%) rotate(360deg); }
+}
+
+.liquid-wave {
+  border-radius: 42%;
+  animation: wave-animation 10s linear infinite;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #0A0A0C;
+  color: #E2E8F0;
+}
